@@ -6,6 +6,8 @@ import DashboardHome from './DashboardHome';
 import SalesPage from './SalesPage';
 import OrdersPage from './OrdersPage';
 import InventoryPage from './InventoryPage';
+import ProfilePage from './ProfilePage';
+import SettingsPage from './SettingsPage';
 
 const Dashboard = ({ user, onLogout }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
