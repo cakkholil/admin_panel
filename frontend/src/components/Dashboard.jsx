@@ -90,6 +90,8 @@ const Dashboard = ({ user, onLogout }) => {
             <Route path="/sales" element={<SalesPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/inventory" element={<InventoryPage />} />
+            <Route path="/profile" element={<ProfilePage user={user} />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Routes>
         </main>
       </div>
