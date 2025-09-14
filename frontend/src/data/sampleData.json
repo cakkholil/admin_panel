@@ -150,6 +150,88 @@
     "customersGrowth": 15.2,
     "productsGrowth": 4.7
   },
+  "notifications": [
+    {
+      "id": "n1",
+      "title": "Order Baru Diterima",
+      "message": "Order baru dari PT. Maju Jaya senilai Rp 15.000.000",
+      "time": "5 menit yang lalu",
+      "type": "order",
+      "unread": true
+    },
+    {
+      "id": "n2", 
+      "title": "Stok Menipis",
+      "message": "Stok Office Chair tinggal 8 unit",
+      "time": "15 menit yang lalu",
+      "type": "warning",
+      "unread": true
+    },
+    {
+      "id": "n3",
+      "title": "Pembayaran Berhasil",
+      "message": "Pembayaran order ORD-2024-001 telah diverifikasi",
+      "time": "1 jam yang lalu", 
+      "type": "success",
+      "unread": true
+    },
+    {
+      "id": "n4",
+      "title": "Customer Baru",
+      "message": "Customer baru PT. Global Tech telah terdaftar",
+      "time": "2 jam yang lalu",
+      "type": "info",
+      "unread": false
+    },
+    {
+      "id": "n5",
+      "title": "Laporan Harian",
+      "message": "Laporan penjualan hari ini telah tersedia",
+      "time": "3 jam yang lalu",
+      "type": "info", 
+      "unread": false
+    },
+    {
+      "id": "n6",
+      "title": "Pengiriman Berhasil",
+      "message": "Order ORD-2024-003 telah dikirim ke customer",
+      "time": "4 jam yang lalu",
+      "type": "success",
+      "unread": false
+    },
+    {
+      "id": "n7",
+      "title": "Update Harga",
+      "message": "Harga Monitor 24 inch telah diperbarui",
+      "time": "5 jam yang lalu",
+      "type": "info",
+      "unread": false
+    },
+    {
+      "id": "n8",
+      "title": "Restok Produk",
+      "message": "Wireless Mouse telah direstock sebanyak 30 unit",
+      "time": "6 jam yang lalu",
+      "type": "info",
+      "unread": false
+    },
+    {
+      "id": "n9",
+      "title": "Order Dibatalkan",
+      "message": "Order ORD-2024-005 dibatalkan oleh customer",
+      "time": "1 hari yang lalu",
+      "type": "error",
+      "unread": false
+    },
+    {
+      "id": "n10",
+      "title": "Backup Selesai",
+      "message": "Backup database harian telah selesai dilakukan", 
+      "time": "1 hari yang lalu",
+      "type": "success",
+      "unread": false
+    }
+  ],
   "chartData": {
     "salesByMonth": [
       {"month": "Jul", "sales": 45000000},
