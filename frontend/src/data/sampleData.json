@@ -1,0 +1,170 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "email": "admin@company.com",
+      "name": "Administrator",
+      "role": "admin",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+    },
+    {
+      "id": "2", 
+      "username": "manager",
+      "password": "manager123",
+      "email": "manager@company.com",
+      "name": "Sales Manager",
+      "role": "manager",
+      "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face"
+    }
+  ],
+  "sales": [
+    {
+      "id": "s1",
+      "date": "2024-12-20",
+      "customer": "PT. Maju Jaya",
+      "amount": 15000000,
+      "status": "completed",
+      "items": 5
+    },
+    {
+      "id": "s2", 
+      "date": "2024-12-19",
+      "customer": "CV. Sukses Makmur",
+      "amount": 8500000,
+      "status": "pending",
+      "items": 3
+    },
+    {
+      "id": "s3",
+      "date": "2024-12-18", 
+      "customer": "UD. Berkah Sentosa",
+      "amount": 22000000,
+      "status": "completed",
+      "items": 8
+    },
+    {
+      "id": "s4",
+      "date": "2024-12-17",
+      "customer": "PT. Global Tech",
+      "amount": 12500000,
+      "status": "completed", 
+      "items": 4
+    },
+    {
+      "id": "s5",
+      "date": "2024-12-16",
+      "customer": "CV. Mandiri Store",
+      "amount": 9750000,
+      "status": "cancelled",
+      "items": 2
+    }
+  ],
+  "inventory": [
+    {
+      "id": "i1",
+      "name": "Laptop Gaming ROG",
+      "category": "Electronics",
+      "stock": 25,
+      "price": 18500000,
+      "supplier": "PT. Tech Supplier"
+    },
+    {
+      "id": "i2",
+      "name": "Monitor 24 inch",
+      "category": "Electronics", 
+      "stock": 40,
+      "price": 3500000,
+      "supplier": "CV. Display Center"
+    },
+    {
+      "id": "i3",
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "stock": 15,
+      "price": 850000,
+      "supplier": "UD. Peripheral Store"
+    },
+    {
+      "id": "i4",
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "stock": 60,
+      "price": 450000,
+      "supplier": "PT. Input Device"
+    },
+    {
+      "id": "i5",
+      "name": "Office Chair",
+      "category": "Furniture",
+      "stock": 8,
+      "price": 2250000,
+      "supplier": "CV. Furniture Plus"
+    }
+  ],
+  "orders": [
+    {
+      "id": "o1",
+      "orderNumber": "ORD-2024-001",
+      "date": "2024-12-20",
+      "customer": "PT. Maju Jaya",
+      "status": "delivered",
+      "total": 15000000,
+      "items": [
+        {"name": "Laptop Gaming ROG", "quantity": 1, "price": 18500000}
+      ]
+    },
+    {
+      "id": "o2",
+      "orderNumber": "ORD-2024-002", 
+      "date": "2024-12-19",
+      "customer": "CV. Sukses Makmur",
+      "status": "processing",
+      "total": 8500000,
+      "items": [
+        {"name": "Monitor 24 inch", "quantity": 2, "price": 3500000},
+        {"name": "Mechanical Keyboard", "quantity": 2, "price": 850000}
+      ]
+    },
+    {
+      "id": "o3",
+      "orderNumber": "ORD-2024-003",
+      "date": "2024-12-18",
+      "customer": "UD. Berkah Sentosa", 
+      "status": "shipped",
+      "total": 22000000,
+      "items": [
+        {"name": "Laptop Gaming ROG", "quantity": 1, "price": 18500000},
+        {"name": "Monitor 24 inch", "quantity": 1, "price": 3500000}
+      ]
+    }
+  ],
+  "dashboardStats": {
+    "totalSales": 67750000,
+    "totalOrders": 156,
+    "totalCustomers": 89,
+    "totalProducts": 188,
+    "salesGrowth": 12.5,
+    "ordersGrowth": 8.3,
+    "customersGrowth": 15.2,
+    "productsGrowth": 4.7
+  },
+  "chartData": {
+    "salesByMonth": [
+      {"month": "Jul", "sales": 45000000},
+      {"month": "Aug", "sales": 52000000}, 
+      {"month": "Sep", "sales": 48000000},
+      {"month": "Oct", "sales": 58000000},
+      {"month": "Nov", "sales": 63000000},
+      {"month": "Dec", "sales": 67750000}
+    ],
+    "ordersByStatus": [
+      {"status": "Completed", "count": 78, "percentage": 50},
+      {"status": "Processing", "count": 31, "percentage": 20},
+      {"status": "Shipped", "count": 25, "percentage": 16},
+      {"status": "Pending", "count": 15, "percentage": 10},
+      {"status": "Cancelled", "count": 7, "percentage": 4}
+    ]
+  }
+}
