@@ -6,7 +6,13 @@ import {
   Settings,
   User,
   LogOut,
-  ChevronDown
+  ChevronDown,
+  ShoppingCart,
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  XCircle,
+  Clock
 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -19,16 +25,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from './ui/popover';
 import { Badge } from './ui/badge';
+import { ScrollArea } from './ui/scroll-area';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
+import sampleData from '../data/sampleData.json';
 
 const TopNavbar = ({ user, onLogout, onToggleSidebar, sidebarOpen }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [notifications] = useState([
-    { id: 1, message: 'Order baru dari PT. Maju Jaya', time: '5 menit yang lalu', unread: true },
-    { id: 2, message: 'Stok Laptop Gaming ROG menipis', time: '1 jam yang lalu', unread: true },
-    { id: 3, message: 'Pembayaran berhasil diverifikasi', time: '2 jam yang lalu', unread: false }
-  ]);
+  const [notifications, setNotifications] = useState(sampleData.notifications);
+  const navigate = useNavigate();
 
   const unreadCount = notifications.filter(n => n.unread).length;
 
@@ -40,8 +51,43 @@ const TopNavbar = ({ user, onLogout, onToggleSidebar, sidebarOpen }) => {
     }
   };
 
-  const handleNotificationClick = () => {
-    toast.info(`Anda memiliki ${unreadCount} notifikasi baru`);
+  const getNotificationIcon = (type) => {
+    const icons = {
+      order: ShoppingCart,
+      warning: AlertTriangle,
+      success: CheckCircle,
+      info: Info,
+      error: XCircle
+    };
+    return icons[type] || Info;
+  };
+
+  const getNotificationColor = (type) => {
+    const colors = {
+      order: 'text-blue-600',
+      warning: 'text-yellow-600',
+      success: 'text-green-600',
+      info: 'text-gray-600',
+      error: 'text-red-600'
+    };
+    return colors[type] || 'text-gray-600';
+  };
+
+  const markNotificationAsRead = (notificationId) => {
+    setNotifications(prev => 
+      prev.map(notif => 
+        notif.id === notificationId 
+          ? { ...notif, unread: false }
+          : notif
+      )
+    );
+  };
+
+  const markAllAsRead = () => {
+    setNotifications(prev =>
+      prev.map(notif => ({ ...notif, unread: false }))
+    );
+    toast.success('Semua notifikasi telah dibaca');
   };
 
   return (
@@ -86,23 +132,92 @@ const TopNavbar = ({ user, onLogout, onToggleSidebar, sidebarOpen }) => {
           </Button>
 
           {/* Notifications */}
-          <div className="relative">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="p-2 hover:bg-slate-100 relative"
-              onClick={handleNotificationClick}
-            >
-              <Bell className="w-5 h-5 text-slate-600" />
-              {unreadCount > 0 && (
-                <Badge 
-                  className="absolute -top-1 -right-1 w-5 h-5 p-0 flex items-center justify-center text-xs bg-red-500 hover:bg-red-500"
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="p-2 hover:bg-slate-100 relative"
+              >
+                <Bell className="w-5 h-5 text-slate-600" />
+                {unreadCount > 0 && (
+                  <Badge 
+                    className="absolute -top-1 -right-1 w-5 h-5 p-0 flex items-center justify-center text-xs bg-red-500 hover:bg-red-500"
+                  >
+                    {unreadCount}
+                  </Badge>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-96 p-0" align="end">
+              <div className="p-4 border-b border-slate-200">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-slate-800">Notifikasi</h3>
+                  {unreadCount > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={markAllAsRead}
+                      className="text-xs text-blue-600 hover:text-blue-700"
+                    >
+                      Tandai semua telah dibaca
+                    </Button>
+                  )}
+                </div>
+              </div>
+              <ScrollArea className="h-96">
+                <div className="p-2">
+                  {notifications.map((notification) => {
+                    const Icon = getNotificationIcon(notification.type);
+                    return (
+                      <div
+                        key={notification.id}
+                        className={`p-3 rounded-lg mb-2 cursor-pointer transition-colors hover:bg-slate-50 ${
+                          notification.unread ? 'bg-blue-50 border-l-4 border-l-blue-500' : ''
+                        }`}
+                        onClick={() => markNotificationAsRead(notification.id)}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`p-2 rounded-full bg-slate-100 ${getNotificationColor(notification.type)}`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-start justify-between">
+                              <h4 className={`text-sm font-medium ${
+                                notification.unread ? 'text-slate-900' : 'text-slate-600'
+                              }`}>
+                                {notification.title}
+                              </h4>
+                              {notification.unread && (
+                                <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-1"></div>
+                              )}
+                            </div>
+                            <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                              {notification.message}
+                            </p>
+                            <div className="flex items-center gap-1 mt-2 text-xs text-slate-500">
+                              <Clock className="w-3 h-3" />
+                              {notification.time}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </ScrollArea>
+              <div className="p-3 border-t border-slate-200">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full text-center text-blue-600 hover:text-blue-700"
+                  onClick={() => toast.info('View all notifications coming soon')}
                 >
-                  {unreadCount}
-                </Badge>
-              )}
-            </Button>
-          </div>
+                  Lihat semua notifikasi
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
 
           {/* User Menu */}
           <DropdownMenu>
@@ -132,12 +247,18 @@ const TopNavbar = ({ user, onLogout, onToggleSidebar, sidebarOpen }) => {
               
               <DropdownMenuSeparator />
               
-              <DropdownMenuItem className="cursor-pointer">
+              <DropdownMenuItem 
+                className="cursor-pointer"
+                onClick={() => navigate('/dashboard/profile')}
+              >
                 <User className="w-4 h-4 mr-2" />
                 Profile
               </DropdownMenuItem>
               
-              <DropdownMenuItem className="cursor-pointer">
+              <DropdownMenuItem 
+                className="cursor-pointer"
+                onClick={() => navigate('/dashboard/settings')}
+              >
                 <Settings className="w-4 h-4 mr-2" />
                 Settings
               </DropdownMenuItem>
